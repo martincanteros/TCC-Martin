@@ -1,0 +1,191 @@
+.editar-sugestao {
+  min-height: 100vh;
+  padding: 124px 20px 56px;
+  background: linear-gradient(135deg, #f2f6f0 0%, #fbfaf6 55%, #eef4ed 100%);
+}
+
+.editar-card {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  padding: 36px 40px 40px;
+  background: var(--surface);
+  border: 1px solid rgba(15, 61, 38, 0.1);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 48px rgba(15, 61, 38, 0.1);
+  animation: editar-entrada 0.35s ease-out both;
+}
+
+.editar-cabecalho {
+  margin-bottom: 30px;
+}
+
+.editar-contexto {
+  margin-bottom: 8px;
+  color: var(--primary-light);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.editar-cabecalho h1 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.editar-descricao {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.editar-form {
+  display: grid;
+  gap: 22px;
+}
+
+.editar-campo {
+  display: grid;
+  gap: 8px;
+}
+
+.editar-campo label {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.editar-campo textarea,
+.editar-campo select {
+  width: 100%;
+  border: 1px solid #d7dfd7;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.editar-campo textarea {
+  min-height: 170px;
+  padding: 14px 16px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.editar-campo select {
+  min-height: 48px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.editar-campo textarea:focus,
+.editar-campo select:focus {
+  border-color: var(--primary-light);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(45, 122, 80, 0.15);
+}
+
+.editar-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.botao-cancelar,
+.botao-salvar {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.botao-cancelar {
+  border-color: #dce3dc;
+  background: #fff;
+  color: var(--text);
+}
+
+.botao-cancelar:hover {
+  background: #f3f6f2;
+}
+
+.botao-salvar {
+  background: var(--primary);
+  color: #fff;
+}
+
+.botao-salvar:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.botao-cancelar:focus-visible,
+.botao-salvar:focus-visible {
+  outline: 3px solid rgba(232, 168, 56, 0.65);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .editar-sugestao {
+    padding: 108px 16px 32px;
+  }
+
+  .editar-card {
+    padding: 26px 20px 24px;
+  }
+
+  .editar-cabecalho {
+    margin-bottom: 24px;
+  }
+
+  .editar-cabecalho h1 {
+    font-size: 1.65rem;
+  }
+
+  .editar-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .botao-cancelar,
+  .botao-salvar {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editar-card {
+    animation: none;
+  }
+
+  .editar-campo textarea,
+  .editar-campo select,
+  .botao-cancelar,
+  .botao-salvar {
+    transition: none;
+  }
+}
+
+@keyframes editar-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

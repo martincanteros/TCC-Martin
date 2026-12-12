@@ -1,0 +1,566 @@
+/* ==========================================================================
+   ESTILOS DA PÁGINA DE PAGAMENTO — BAR DO TERCEIRÃO
+   ========================================================================== */
+
+.pagamento-pagina {
+  max-width: 1100px;
+  margin: 120px auto 60px;
+  padding: 0 24px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text);
+}
+
+/* Indicador de etapas */
+.pagamento-etapas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36px;
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.etapa {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 20px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  position: relative;
+  text-decoration: none;
+}
+
+.etapa-numero {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.etapa.concluida {
+  color: var(--primary);
+}
+
+.etapa.concluida .etapa-numero {
+  background: rgba(26, 95, 60, 0.15);
+  color: var(--primary);
+}
+
+.etapa.ativa {
+  color: var(--primary);
+  font-weight: 700;
+  background: rgba(26, 95, 60, 0.06);
+}
+
+.etapa.ativa .etapa-numero {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(26, 95, 60, 0.35);
+}
+
+.etapa + .etapa::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: var(--border);
+}
+
+/* Layout de 2 colunas */
+.pagamento-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+/* Coluna da esquerda: Métodos de pagamento */
+.pagamento-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.secao-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.secao-titulo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.secao-titulo svg {
+  color: var(--primary);
+}
+
+/* Seletor dos métodos de pagamento */
+.metodos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.metodo-opcao {
+  position: relative;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  background: var(--surface);
+  user-select: none;
+}
+
+.metodo-opcao input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.metodo-opcao:hover {
+  border-color: var(--primary-light);
+  background: rgba(26, 95, 60, 0.02);
+}
+
+.metodo-opcao.selecionado {
+  border-color: var(--primary);
+  background: rgba(26, 95, 60, 0.05);
+  box-shadow: 0 4px 12px rgba(26, 95, 60, 0.12);
+}
+
+.metodo-icone {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(26, 95, 60, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+
+.metodo-nome {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.metodo-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: #e6f4ea;
+  color: #137333;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+/* Painel de detalhes */
+.detalhes-pagamento {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.painel-metodo {
+  display: none;
+}
+
+.painel-metodo.ativo {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Detalhes PIX */
+.pix-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--background);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.pix-qrcode {
+  width: 170px;
+  height: 170px;
+  background: #fff;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pix-qrcode img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pix-copia-cola {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+.pix-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  background: #fff;
+  color: var(--text-muted);
+}
+
+.btn-copiar {
+  padding: 10px 16px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-copiar:hover {
+  background: var(--primary-dark);
+}
+
+/* Campos de texto */
+.campo-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.campo-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.campo-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26, 95, 60, 0.1);
+}
+
+/* Detalhes balcão */
+.balcao-box {
+  padding: 18px;
+  background: #fef9ee;
+  border: 1px solid #f5dea3;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: #7a5c1e;
+  line-height: 1.5;
+}
+
+/* Coluna da direita: Resumo do pedido */
+.resumo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 110px;
+}
+
+.resumo-card-titulo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.resumo-itens-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 18px;
+  padding-right: 4px;
+}
+
+.resumo-item-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+}
+
+.resumo-item-nome {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.resumo-item-qtd {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-left: 4px;
+}
+
+.resumo-item-preco {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.resumo-divider {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 14px 0;
+}
+
+.resumo-total-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-top: 10px;
+}
+
+.btn-confirmar-pagamento {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 24px;
+  margin-top: 24px;
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(26, 95, 60, 0.35);
+  transition: all 0.2s ease;
+}
+
+.btn-confirmar-pagamento:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26, 95, 60, 0.45);
+}
+
+.btn-confirmar-pagamento:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-voltar-carrinho {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  margin-top: 12px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-voltar-carrinho:hover {
+  background: var(--background);
+  color: var(--text);
+}
+
+/* Modal / Tela de sucesso */
+.modal-sucesso-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-sucesso-overlay.aberto {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-sucesso-conteudo {
+  background: var(--surface);
+  border-radius: 20px;
+  max-width: 480px;
+  width: 100%;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.sucesso-icone-animado {
+  width: 80px;
+  height: 80px;
+  background: rgba(26, 95, 60, 0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  margin: 0 auto 20px;
+  animation: scaleIn 0.4s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.sucesso-titulo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+}
+
+.sucesso-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.comprovante-box {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+  text-align: left;
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comprovante-linha {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-sucesso-fechar {
+  display: inline-block;
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
+}
+
+.btn-sucesso-fechar:hover {
+  background: var(--primary-dark);
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .pagamento-pagina {
+    margin-top: 100px;
+  }
+
+  .pagamento-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo-card {
+    position: static;
+  }
+}
